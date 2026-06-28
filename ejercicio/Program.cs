@@ -11,6 +11,9 @@ public class Producto
     public double Precio {get; set;}
     public int Stock {get; set;}
     public string Categoria {get; set;}
+    // agrego
+    public bool NecesitaRepo=>Stock<3; //retorna el valor de la condicion
+    public double ValorTotalStock=> Precio * Stock;
 }
 class program
 {
@@ -18,9 +21,10 @@ class program
     {
         string jsonLeido=File.ReadAllText("productos1.json"); //leo como texto
         List<Producto> productos=JsonSerializer.Deserialize<List<Producto>>(jsonLeido);
+
         foreach(var p in productos)
         {
-            Console.WriteLine($"Id: {p.Id} | Nombre: {p.Nombre} | Precio: {p.Precio} | Stock: {p.Stock} | Perifericos: {p.Categoria}");
+            Console.WriteLine($"Id: {p.Id} | Nombre: {p.Nombre} | Precio: {p.Precio} | Stock: {p.Stock} | Perifericos: {p.Categoria} | Reponer:{p.NecesitaRepo} | ValorStock: {p.ValorTotalStock}");
         }
     }
 }
