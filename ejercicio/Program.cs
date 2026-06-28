@@ -43,5 +43,8 @@ class program
         {
             Console.WriteLine($"Nombre: {x.Nombre} | Reponer:{x.NecesitaRepo} | ValorStock: {x.ValorTotalStock}");
         }
+        string nuevoJson=JsonSerializer.Serialize(NuevaLista);
+
+        File.WriteAllText("Reporte.json",nuevoJson);
     }
 }
